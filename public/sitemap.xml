@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>/projects</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>/projects/meridian-square</loc><priority>0.8</priority></url>
+  <url><loc>/projects/sapphire-residences</loc><priority>0.8</priority></url>
+  <url><loc>/projects/the-glasshouse</loc><priority>0.8</priority></url>
+  <url><loc>/projects/aurora-heights</loc><priority>0.7</priority></url>
+  <url><loc>/projects/stone-and-light</loc><priority>0.7</priority></url>
+  <url><loc>/projects/harbourline</loc><priority>0.7</priority></url>
+  <url><loc>/residential</loc><priority>0.8</priority></url>
+  <url><loc>/commercial</loc><priority>0.8</priority></url>
+  <url><loc>/sapphire</loc><priority>0.9</priority></url>
+  <url><loc>/about</loc><priority>0.7</priority></url>
+  <url><loc>/landowner</loc><priority>0.7</priority></url>
+  <url><loc>/media</loc><priority>0.6</priority></url>
+  <url><loc>/career</loc><priority>0.5</priority></url>
+  <url><loc>/contact</loc><priority>0.8</priority></url>
+</urlset>

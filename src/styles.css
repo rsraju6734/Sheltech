@@ -1,0 +1,273 @@
+@import 'tailwindcss';
+
+/*
+  Design tokens for the Sheltech concept.
+  Deep architectural navy, reflective blue glass, white stone, charcoal and
+  warm brass light. Every colour, font, radius and motion value lives here.
+*/
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #081726;
+  --color-navy-deep: #040d17;
+  --color-navy-soft: #0e2437;
+  --color-steel: #274a63;
+  --color-glass: #2f7391;
+  --color-glass-light: #8fc0d4;
+  --color-bone: #f5f2ec;
+  --color-bone-2: #efebe3;
+  --color-stone: #e2ddd4;
+  --color-stone-dark: #ccc6ba;
+  --color-charcoal: #14181c;
+  --color-graphite: #5c656d;
+  --color-brass: #c39a5f;
+  --color-brass-soft: #e8d3ac;
+  --color-line: #ded8ce;
+  --color-line-strong: #c3bcaf;
+  --color-line-dark: rgb(255 255 255 / 0.14);
+  --color-success: #1c6b4a;
+  --color-danger: #a83232;
+
+  --text-2xs: 0.6875rem;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --shadow-card: 0 1px 2px rgb(8 23 38 / 0.05), 0 30px 60px -38px rgb(8 23 38 / 0.45);
+  --shadow-glass: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 30px 70px -30px rgb(0 0 0 / 0.7);
+  --shadow-float: 0 2px 6px rgb(8 23 38 / 0.08), 0 40px 80px -40px rgb(8 23 38 / 0.55);
+
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 720ms;
+
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-cine) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-bone);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bone);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-brass-soft);
+  }
+  ::selection {
+    background: var(--color-brass-soft);
+    color: var(--color-navy-deep);
+  }
+  img {
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Architectural display type: tight, uppercase, editorial. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  font-feature-settings: 'ss01';
+}
+
+@utility font-figure {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 64px;
+  }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* A hairline that grows from the left on hover, used by text links. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  transition: background-size var(--duration-base) var(--ease-cine);
+  &:hover,
+  &:focus-visible,
+  &[data-force='hover'] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Floating frosted panel used by the hero card and HUD. */
+@utility glass-panel {
+  background: linear-gradient(158deg, rgb(24 48 66 / 0.62), rgb(5 16 27 / 0.78));
+  backdrop-filter: blur(20px) saturate(1.15);
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: var(--shadow-glass);
+  color: #fff;
+}
+
+@utility glass-light {
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 20px 50px -30px rgb(8 23 38 / 0.4);
+}
+
+/* Silver-to-white gradient for oversized type on navy. */
+@utility text-metal {
+  background: linear-gradient(178deg, #ffffff 0%, #dce8ef 42%, #7e99aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-stone) 0%, #f7f4ef 50%, var(--color-stone) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* Fine blueprint grid drawn over the construction sequence. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgb(143 192 212 / 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(143 192 212 / 0.22) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hero background film: cover-cropped, never letterboxed. */
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  background-color: var(--color-navy-deep);
+}
+
+/* Thin horizontal light bands read as floor slabs during construction. */
+.slab-line {
+  background: linear-gradient(90deg, transparent, rgb(232 211 172 / 0.85), transparent);
+  box-shadow: 0 0 24px rgb(232 211 172 / 0.35);
+}
+
+.dust {
+  background: radial-gradient(circle, rgb(232 211 172 / 0.8) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    transform: none !important;
+  }
+}
